@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" manifest="appcache.manifest">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Thyroid Cancer Aide</title>
+
+  <link rel="stylesheet" href="bootstrap.css" />
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+  
+  <!-- jQuery and jQuery Mobile -->
+  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+<script src="https://www.rgraph.net/libraries/RGraph.common.core.js"></script>
+<script src="https://www.rgraph.net/libraries/RGraph.cornergauge.js"></script>
+
+  <!-- App Scripts -->
+ <script src="userform.js"></script>
+<script src="advice.js"></script>  
+<script src="pageloader.js"></script>
+<script src="table.js"></script>
+  <script src="graphanimate.js"></script>
+</head>
+<body>
+
+<!-- ===========================
+     Home Page
+=========================== -->
+<div data-role="page" id="pageHome">
+  <div data-role="header">
+    <h1>Thyroid Cancer Aide</h1>
+  </div>
+  <div role="main" class="ui-content">
+    <p>Password: <input type="password" id="passcode" /></p>
+    <div data-role="controlgroup" id="numKeypad">
+      <a data-role="button" id="btnEnter">Enter</a>
+      <a href="#pageAbout" data-role="button">About</a>
+    </div>
+
+    <!-- Keypad -->
+    <div id="keypad">
+      <div data-role="controlgroup" data-type="horizontal">
+        <a data-role="button" onclick="addValueToPassword('7')">7</a>
+        <a data-role="button" onclick="addValueToPassword('8')">8</a>
+        <a data-role="button" onclick="addValueToPassword('9')">9</a>
+      </div>
+      <div data-role="controlgroup" data-type="horizontal">
+        <a data-role="button" onclick="addValueToPassword('4')">4</a>
+        <a data-role="button" onclick="addValueToPassword('5')">5</a>
+        <a data-role="button" onclick="addValueToPassword('6')">6</a>
+      </div>
+      <div data-role="controlgroup" data-type="horizontal">
+        <a data-role="button" onclick="addValueToPassword('1')">1</a>
+        <a data-role="button" onclick="addValueToPassword('2')">2</a>
+        <a data-role="button" onclick="addValueToPassword('3')">3</a>
+      </div>
+      <div data-role="controlgroup" data-type="horizontal">
+        <a data-role="button" onclick="addValueToPassword('0')">0</a>
+        <a data-role="button" onclick="addValueToPassword('bksp')" data-icon="delete">Del</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     Disclaimer Page
+=========================== -->
+<div data-role="page" id="legalNotice" data-close-btn="none">
+  <div data-role="header">
+    <h1>Disclaimer</h1>
+  </div>
+  <div role="main" class="ui-content">
+    <p>This app is for personal health tracking only. It is <strong>not</strong> a substitute for medical advice, diagnosis, or treatment.</p>
+    <p>Always consult your doctor or healthcare provider regarding any health concerns or medication changes.</p>
+    <p>The developers are not responsible for medical outcomes based on use of this app.</p>
+    <a href="#pageUserInfo" id="noticeYes" data-role="button" data-icon="forward">Yes</a>
+  </div>
+</div>
+
+<!-- ===========================
+     About Page
+=========================== -->
+<div data-role="page" id="pageAbout">
+  <div data-role="header">
+    <a href="#pageHome" data-role="button" data-icon="home">Home</a>
+    <h1>Info</h1>
+  </div>
+  <div role="main" class="ui-content">
+    <h3>About This App</h3>
+    <p>The <strong>Thyroid Cancer Aide</strong> helps patients track test results and medication related to thyroid cancer.</p>
+    <h3>Features</h3>
+    <ul>
+      <li>Save personal info and test history.</li>
+      <li>Log TSH, Tg, Synthroid dose, and Blood Pressure.</li>
+      <li>Edit or delete past entries.</li>
+    </ul>
+    <h3>Learn More</h3>
+    <ul>
+      <li><a href="https://www.thyroid.org" target="_blank">American Thyroid Association</a></li>
+      <li><a href="https://www.cancer.org/cancer/thyroid-cancer.html" target="_blank">American Cancer Society</a></li>
+      <li><a href="https://www.macmillan.org.uk/cancer-information-and-support/thyroid-cancer" target="_blank">Macmillan Cancer Support (UK)</a></li>
+      <li><a href="https://www.cancer.ca/en/cancer-information/cancer-type/thyroid/" target="_blank">Canadian Cancer Society</a></li>
+      <li><a href="https://www.cancer.gov/types/thyroid" target="_blank">U.S. National Cancer Institute</a></li>
+      <li><a href="https://www.canceraustralia.gov.au/cancer-types/thyroid-cancer" target="_blank">Cancer Australia</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===========================
+     User Info Page
+=========================== -->
+<div data-role="page" id="pageUserInfo">
+  <div data-role="header">
+    <a href="#pageMenu" data-role="button" data-icon="bars">Menu</a>
+    <a href="#pageAbout" data-role="button" data-icon="info">Info</a>
+    <h1>User Information</h1>
+  </div>
+  <div role="main" class="ui-content">
+    <form id="frmUserForm">
+      <div data-role="ui-field-contain">
+        <label for="txtFirstName">First Name:</label>
+        <input type="text" id="txtFirstName" name="txtFirstName" placeholder="First Name" required>
+      </div>
+      <div data-role="ui-field-contain">
+        <label for="txtLastName">Last Name:</label>
+        <input type="text" id="txtLastName" name="txtLastName" placeholder="Last Name" required>
+      </div>
+      <div data-role="ui-field-contain">
+        <label for="datBirthdate">Birthdate:</label>
+        <input type="date" id="datBirthdate" name="datBirthdate" required>
+      </div>
+      <div data-role="ui-field-contain">
+        <label for="changePassword">Edit Password:</label>
+        <input type="password" id="changePassword" name="changePassword" placeholder="New Password">
+      </div>
+      <div data-role="ui-field-contain">
+        <label for="txtHealthCardNumber">Health Card Number:</label>
+        <input type="text" id="txtHealthCardNumber" name="txtHealthCardNumber" placeholder="Health Card Number" required>
+      </div>
+      <div data-role="ui-field-contain">
+        <label for="slcCancerType">Cancer Type:</label>
+        <select id="slcCancerType" name="slcCancerType" data-native-menu="false" required>
+          <option value="">Select Cancer Type</option>
+          <option value="Papillary">Papillary</option>
+          <option value="Follicular">Follicular</option>
+          <option value="Medullary">Medullary</option>
+          <option value="Anaplastic">Anaplastic</option>
+        </select>
+      </div>
+      <div data-role="ui-field-contain">
+        <label for="slcCancerStage">Cancer Stage:</label>
+        <select id="slcCancerStage" name="slcCancerStage" data-native-menu="false" required>
+          <option value="">Select Cancer Stage</option>
+          <option value="StageOne">Stage I</option>
+          <option value="StageTwo">Stage II</option>
+          <option value="StageThree">Stage III</option>
+          <option value="StageFour">Stage IV</option>
+        </select>
+      </div>
+      <div data-role="ui-field-contain">
+        <label for="slcTSHRange">Target TSH Range:</label>
+        <select id="slcTSHRange" name="slcTSHRange" data-native-menu="false" required>
+          <option value="">Select TSH Range</option>
+          <option value="StageA">A: 0.01-0.1 mIU/L</option>
+          <option value="StageB">B: 0.1-0.5 mIU/L</option>
+          <option value="StageC">C: 0.35-2.0 mIU/L</option>
+        </select>
+      </div>
+      <div style="margin-top: 15px;"></div>
+      <div data-role="ui-field-contain">
+        <input type="submit" id="btnUserUpdate" value="Update" data-icon="check" style="width:100%;">
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===========================
+     Menu Page
+=========================== -->
+<div data-role="page" id="pageMenu">
+  <div data-role="header">
+    <a href="#pageHome" data-role="button" data-icon="home">Home</a>
+    <a href="#pageAbout" data-role="button" data-icon="info">Info</a>
+    <h1>Thyroid Cancer Aide</h1>
+  </div>
+  <div role="main" class="ui-content">
+    <div data-role="controlgroup">
+      <a href="#pageUserInfo" data-role="button">User Info</a>
+      <a href="#pageRecords" data-role="button">Records</a>
+      <a href="#pageGraph" data-role="button">Graph</a>
+      <a href="#pageAdvice" data-role="button">Suggestions</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     Records Page
+=========================== -->
+<div data-role="page" id="pageRecords">
+  <div data-role="header">
+    <a href="#pageMenu" data-role="button" data-icon="bars">Menu</a>
+    <h1>Records</h1>
+    <a href="#pageAbout" data-role="button" data-icon="info">Info</a>
+  </div>
+  <div data-role="content">
+    <div data-role="fieldcontain" id="divUserSection"></div>
+    <h3 align="center">History</h3>
+    <div data-role="fieldcontain">
+      <table id="tblRecords" class="ui-responsive table-stroke">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>TSH (mIU/L)</th>
+            <th>Tg (µg/L)</th>
+            <th>Synthroid Dose (µg)</th>
+            <th>Blood Pressure (mmHg)</th>
+            <th>Edit / Delete</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div data-role="fieldcontain" style="margin-top:15px; text-align:center;">
+        <div data-role="controlgroup" data-type="vertical" id="recordButtons">
+          <a id="btnAddRecord" href="#pageNewRecordForm" data-role="button" data-icon="plus">Add New Entry</a>
+          <a id="btnClearHistory" data-role="button" data-icon="delete">Clear History</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     New Record Page
+=========================== -->
+<div data-role="page" id="pageNewRecordForm">
+  <div data-role="header">
+    <a href="#pageRecords" data-role="button" data-icon="back">Back</a>
+    <h1>New Record</h1>
+  </div>
+  <div role="main" class="ui-content">
+    <!-- prevent default form submission -->
+    <form id="frmNewRecordForm" onsubmit="return false;">
+      <div data-role="fieldcontain">
+        <label for="datExamDate">Date:</label>
+        <input type="date" id="datExamDate" name="datExamDate">
+      </div>
+      <div data-role="fieldcontain">
+        <label for="txtTSH">TSH (mIU/L):</label>
+        <input type="number" step="0.01" id="txtTSH" name="txtTSH" placeholder="0">
+      </div>
+      <div data-role="fieldcontain">
+        <label for="txtTg">Thyroglobulin (µg/L) [optional]:</label>
+        <input type="number" step="0.01" id="txtTg" name="txtTg" placeholder="0">
+      </div>
+      <div data-role="fieldcontain">
+        <label for="txtSynthroidDose">Synthroid (µg):</label>
+        <input type="number" step="0.01" id="txtSynthroidDose" name="txtSynthroidDose" placeholder="0">
+      </div>
+      <div data-role="fieldcontain">
+        <label for="txtBloodPressure">Blood Pressure (mmHg):</label>
+        <input type="text" id="txtBloodPressure" name="txtBloodPressure" placeholder="120/80">
+      </div>
+      <div class="ui-field-contain">
+        <!-- changed to type=button -->
+        <button id="btnSaveRecord" type="button" data-role="button">Save</button>
+      </div>
+    </form>
+    <p>💡 Example: 120/80 mmHg</p>
+  </div>
+</div>
+
+<!-- ==========================
+     Graph Page
+========================== -->
+<div data-role="page" id="pageGraph">
+  <div data-role="header">
+    <a href="#pageMenu" data-role="button" data-icon="bars">Menu</a>
+    <a href="#pageAbout" data-role="button" data-icon="info">Info</a>
+    <h1>Analyze</h1>
+  </div>
+
+  <div role="main" class="ui-content">
+    <div class="panel panel-success">
+      <div class="panel-heading">
+        <h3 class="panel-title">TSH vs Date</h3>
+      </div>
+      <div class="panel-body" style="text-align:center;">
+        <!-- ✅ Canvas must be plain HTML -->
+        <canvas id="graphCanvas" width="800" height="400" style="border:1px solid #ccc;">
+          Your browser does not support Canvas.
+        </canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================
+     Advice Page
+========================== -->
+<div data-role="page" id="pageAdvice">
+  <div data-role="header">
+    <a href="#pageMenu" data-role="button" data-icon="bars">Menu</a>
+    <a href="#pageAbout" data-role="button" data-icon="info">Info</a>
+    <h1>Suggestions</h1>
+  </div>
+
+  <div role="main" class="ui-content">
+    <p id="adviceText">Loading advice...</p>
+    <div style="text-align:center; margin-top:15px;">
+      <!-- ✅ Advice canvas -->
+      <canvas id="adviceCanvas" width="550" height="550" style="border:1px solid #000;">
+        Your browser does not support Canvas.
+      </canvas>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

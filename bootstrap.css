@@ -1,0 +1,35 @@
+/* Custom styles for button layout and spacing */
+
+/* General button styles for a more compact look */
+.ui-btn {
+    margin: 2px 0 !important;
+    padding: 0.6em 0.8em;
+    border-radius: 8px !important;
+}
+
+/* Keypad specific styles to create a standard keypad grid */
+#keypad {
+    margin-top: 5px;
+    text-align: left;
+    width: 200px; /* Set a fixed width to contain the buttons for a tight grid */
+}
+
+#keypad .ui-controlgroup-controls {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+
+#keypad .ui-btn {
+    width: 60px !important; /* Set a square button size for a keypad look */
+    height: 60px !important;
+    margin: 2px !important; /* Minimal space between buttons */
+    font-size: 20px;
+    line-height: 60px !important;
+    border-radius: 8px !important;
+}
+
+/* Specific style for the "Del" button to maintain width */
+#keypad .ui-btn[onclick*="bksp"] {
+    width: 60px !important; /* Make the Del button the same width as the number buttons */
+}

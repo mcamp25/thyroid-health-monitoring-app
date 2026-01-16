@@ -1,0 +1,21 @@
+CACHE MANIFEST
+# Version: 2025-09-18-1433
+
+# Explicitly cached files
+CACHE:
+index.html
+bootstrap.css
+https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css
+https://code.jquery.com/jquery-1.11.1.min.js
+https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js
+https://www.rgraph.net/libraries/RGraph.common.core.js
+https://www.rgraph.net/libraries/RGraph.cornergauge.js
+userform.js
+advice.js
+pageloader.js
+table.js
+graphanimate.js
+
+# All other resources require the network
+NETWORK:
+*
